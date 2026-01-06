@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Garden Scene</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: url('https://wallpaperbat.com/img/1920x1080/35771-anime-garden-wallpapers.jpg') no-repeat center center/cover;
+  position: relative;
+}
+
+/* Partikel bunga jatuh */
+.petal {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Gambar anime cewek */
+.anime-girl {
+  position: absolute;
+  bottom: 20px;
+  width: 240px;
+  z-index: 10;
+  animation: sway 3s infinite ease-in-out;
+}
+.anime-girl:nth-child(1) { left: 22%; }
+.anime-girl:nth-child(2) { left: 50%; transform: translateX(-50%); }
+.anime-girl:nth-child(3) { left: 78%; transform: translateX(-100%); }
+
+/* Sway / goyang smooth */
+@keyframes sway {
+  0% { transform: translateX(-50%) rotate(-5deg); }
+  50% { transform: translateX(-50%) rotate(5deg); }
+  100% { transform: translateX(-50%) rotate(-5deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- 3 gambar anime cewek realistik -->
+<img class="anime-girl" src="https://cdn.pixabay.com/photo/2023/08/02/12/04/anime-girl-8192575_1280.jpg" alt="Anime Girl 1"> <!-- realistik anime art dari Pixabay  [oai_citation:3‡Pixabay](https://pixabay.com/illustrations/girl-anime-art-portrait-realistic-8192575/?utm_source=chatgpt.com) -->
+<img class="anime-girl" src="https://cdn.pixabay.com/photo/2022/01/15/18/43/anime-7018743_1280.png" alt="Anime Girl 2"> <!-- anime style illustration  [oai_citation:4‡Pixabay](https://pixabay.com/illustrations/anime-drawing-anime-girl-anime-style-7018743/?utm_source=chatgpt.com) -->
+<img class="anime-girl" src="https://cdn.pixabay.com/photo/2023/10/15/14/08/anime-woman-8262985_1280.png" alt="Anime Girl 3"> <!-- ilustrasi anime lainnya  [oai_citation:5‡Pixabay](https://pixabay.com/illustrations/anime-woman-girl-female-portrait-8262985/?utm_source=chatgpt.com) -->
+
+<script>
+// generate bunga jatuh
+for(let i=0; i<40; i++){
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.style.left = Math.random()*100 + "vw";
+  p.style.width = 8 + Math.random()*12 + "px";
+  p.style.height = p.style.width;
+  p.style.animationDuration = 3 + Math.random()*4 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
